@@ -1,0 +1,40 @@
+{
+  "id": "add-two-numbers",
+  "title": "Add Two Numbers",
+  "difficulty": "medium",
+  "description": "You are given two non-empty linked lists representing two non-negative integers. The digits are stored in reverse order, and each of their nodes contains a single digit. Add the two numbers and return the sum as a linked list.\n\nYou may assume the two numbers do not contain any leading zero, except the number 0 itself.",
+  "examples": [
+    {
+      "input": "l1 = [2,4,3], l2 = [5,6,4]",
+      "output": "[7,0,8]",
+      "explanation": "342 + 465 = 807."
+    },
+    {
+      "input": "l1 = [0], l2 = [0]",
+      "output": "[0]",
+      "explanation": "0 + 0 = 0."
+    },
+    {
+      "input": "l1 = [9,9,9,9,9,9,9], l2 = [9,9,9,9]",
+      "output": "[8,9,9,9,0,0,0,1]",
+      "explanation": "9999999 + 9999 = 10009998."
+    }
+  ],
+  "constraints": [
+    "The number of nodes in each linked list is in the range [1, 100].",
+    "0 <= Node.val <= 9",
+    "It is guaranteed that the list represents a number that does not have leading zeros."
+  ],
+  "starterCode": {
+    "python": "# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\ndef addTwoNumbers(l1: ListNode, l2: ListNode) -> ListNode:\n    pass",
+    "cpp": "/**\n * struct ListNode {\n *     int val;\n *     ListNode *next;\n *     ListNode() : val(0), next(nullptr) {}\n *     ListNode(int x) : val(x), next(nullptr) {}\n *     ListNode(int x, ListNode *next) : val(x), next(next) {}\n * };\n */\nclass Solution {\npublic:\n    ListNode* addTwoNumbers(ListNode* l1, ListNode* l2) {\n        \n    }\n};",
+    "c": "/**\n * struct ListNode {\n *     int val;\n *     struct ListNode *next;\n * };\n */\nstruct ListNode* addTwoNumbers(struct ListNode* l1, struct ListNode* l2) {\n    \n}"
+  },
+  "testCases": [
+    { "input": { "l1": [2, 4, 3], "l2": [5, 6, 4] }, "expected": [7, 0, 8] },
+    { "input": { "l1": [0], "l2": [0] }, "expected": [0] },
+    { "input": { "l1": [9, 9, 9, 9, 9, 9, 9], "l2": [9, 9, 9, 9] }, "expected": [8, 9, 9, 9, 0, 0, 0, 1] },
+    { "input": { "l1": [1, 0, 0, 0, 0, 1], "l2": [5, 6, 4] }, "expected": [6, 6, 4, 0, 0, 1] },
+    { "input": { "l1": [5], "l2": [5] }, "expected": [0, 1] }
+  ]
+}
