@@ -1,0 +1,36 @@
+{
+  "id": "container-with-most-water",
+  "functionName": "maxArea",
+  "title": "Container With Most Water",
+  "difficulty": "medium",
+  "description": "You are given an integer array height of length n. There are n vertical lines drawn such that the two endpoints of the ith line are (i, 0) and (i, height[i]).\n\nFind two lines that together with the x-axis form a container, such that the container contains the most water.\n\nReturn the maximum amount of water a container can store.\n\nNotice that you may not slant the container.",
+  "examples": [
+    {
+      "input": "height = [1,8,6,2,5,4,8,3,7]",
+      "output": "49",
+      "explanation": "The max area is between lines at index 1 (height 8) and index 8 (height 7), giving area = min(8,7) * (8-1) = 49."
+    },
+    {
+      "input": "height = [1,1]",
+      "output": "1",
+      "explanation": "The max area is between the two lines, giving area = min(1,1) * (1-0) = 1."
+    }
+  ],
+  "constraints": [
+    "n == height.length",
+    "2 <= n <= 10^5",
+    "0 <= height[i] <= 10^4"
+  ],
+  "starterCode": {
+    "python": "def maxArea(height: list[int]) -> int:\n    pass",
+    "cpp": "class Solution {\npublic:\n    int maxArea(vector<int>& height) {\n        \n    }\n};",
+    "c": "int maxArea(int* height, int heightSize) {\n    \n}"
+  },
+  "testCases": [
+    { "input": { "height": [1, 8, 6, 2, 5, 4, 8, 3, 7] }, "expected": 49 },
+    { "input": { "height": [1, 1] }, "expected": 1 },
+    { "input": { "height": [4, 3, 2, 1, 4] }, "expected": 16 },
+    { "input": { "height": [1, 2, 1] }, "expected": 2 },
+    { "input": { "height": [2, 3, 10, 5, 7, 8, 9] }, "expected": 36 }
+  ]
+}
