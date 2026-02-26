@@ -60,7 +60,7 @@ def harness(test_no, testCase):
 
     except Exception as e:
         entry["passed"] = False
-        entry["actual"] = None
+        entry["actual"] = traceback.format_exc()
         entry["error"] = traceback.format_exc()
         entry["runtimeMs"] = 0
 
@@ -93,16 +93,21 @@ def create_file(body):
     
     elif lang == "python":
         body = python_file_body(problemId, code)
-        ouput = docker_engine.run_container(body, lang)
+        return body
+        
 
 @router.post("/submit")
 async def submit_code(body: SubmitRequest):
     # TODO: build harness, run in Docker sandbox, return real results
-    file = create_file(body)
+    filebody = create_file(body)
+    output = docker_engine.run_container(filebody, body.language)
+    res = json.loads(output.decode("utf-8"))
+    if "error" in res:
+        return {
+            "status": "error",
+            "error": res["error"],
+        }
     return {
         "status": "success",
-        "results": [
-            {"testCase": 0, "passed": True, "expected": "TODO", "actual": "TODO", "runtimeMs": 0, "error": None},
-            {"testCase": 1, "passed": False, "expected": "TODO", "actual": "TODO", "runtimeMs": 0, "error": "TODO: not implemented yet"},
-        ],
+        "results": res["results"],
     }
